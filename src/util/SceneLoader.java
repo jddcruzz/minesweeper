@@ -35,6 +35,12 @@ public class SceneLoader {
             "B", "Mines count",
             "C", "Exit to menu"
 
+        )),
+
+        "gameOver", new Scene(Map.of(
+
+            "A", "Return to menu"
+
         ))
 
     );
@@ -49,7 +55,10 @@ public class SceneLoader {
         new String[] {"inGame", "menu", "c"},
 
         // Config
-        new String[] {"config", "menu", "c"}
+        new String[] {"config", "menu", "c"},
+
+        // Game Over
+        new String[] {"gameOver", "menu", "a"}
 
     );
 

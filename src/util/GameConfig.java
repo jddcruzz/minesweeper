@@ -4,7 +4,7 @@ public class GameConfig {
 
 	// ATTRIBUTES
 	private static final int[] boardSize = {10, 10};
-	private static int minesCount = 25;
+	private static int minesCount = 1;
 
 	// METHODS 
 	public static int[] getBoardSize() {

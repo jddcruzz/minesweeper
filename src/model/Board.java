@@ -57,7 +57,7 @@ public class Board {
 
             for (Tile tile : list) {
 
-                tile.setTrapCount(0);
+                tile.setNearbyTraps(0);
                 tile.setTrap(false);
                 tile.setFlag(false);
                 tile.setVisibility(false);
@@ -127,7 +127,7 @@ public class Board {
                 }
 
                 var neighbor = list1.get(y1);
-                neighbor.setTrapCount(neighbor.getTrapCount() + 1);
+                neighbor.setNearbyTraps(neighbor.getNearbyTraps() + 1);
 
             }
         }
@@ -164,9 +164,9 @@ public class Board {
                 }
                 var neighbor = list1.get(y1);
 
-                if (neighbor.getTrapCount() > 0) {
-                    int newTraps = neighbor.getTrapCount() - 1;
-                    neighbor.setTrapCount(newTraps);
+                if (neighbor.getNearbyTraps() > 0) {
+                    int newTraps = neighbor.getNearbyTraps() - 1;
+                    neighbor.setNearbyTraps(newTraps);
                 }
 
             }

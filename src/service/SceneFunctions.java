@@ -29,12 +29,11 @@ public class SceneFunctions {
             // Start Game
             if (optionA) {
 
-                this.gameHdr.stop();
                 this.gameHdr.start();
                 System.out.println(this.gameHdr.readGameBoard());
 
             } else if (optionC) {
-                this.gameHdr.stop();
+                //?
                 return false;
             }
 
@@ -52,7 +51,7 @@ public class SceneFunctions {
             if (optionA) {
 
                 // Ask the user for two integers
-                int[] coordinate = Console.reqTwoIntegers(this.consoleIn, true);
+                int[] coordinate = Console.reqTwoIntegers(this.consoleIn, 0, Integer.MAX_VALUE);
 
 				this.gameHdr.revealTile(
 					coordinate[0],
@@ -63,7 +62,7 @@ public class SceneFunctions {
             } else if (optionB) {
 
 				// Ask the user for two integers
-				int[] coordinate = Console.reqTwoIntegers(this.consoleIn, true);
+				int[] coordinate = Console.reqTwoIntegers(this.consoleIn, 0, Integer.MAX_VALUE);
 
 				this.gameHdr.toggleFlag(
 					coordinate[0],
@@ -86,44 +85,31 @@ public class SceneFunctions {
 			if (optionA) {
 
                 // Ask the user for two integers
-                int[] newSize = Console.reqTwoIntegers(this.consoleIn, true);
-                newSize[0] = Math.clamp(newSize[0], 1, 1000);
-                newSize[1] = Math.clamp(newSize[1], 1, 1000);
-
+                int[] newSize = Console.reqTwoIntegers(this.consoleIn, 1, Integer.MAX_VALUE);
                 GameConfig.setBoardSize(newSize[0], newSize[1]);
 
 			// Mines count
 			} else if (optionB) {
 
-				int newVal = 0;
-				while (newVal < 1) {
-
-					try {
-
-						System.out.println("Enter the mines number: ");
-
-                        // This clears the Scanner buffer
-                        newVal = this.consoleIn.nextInt();
-                        this.consoleIn.nextLine();
-
-						boolean success = newVal > 0;
-						if (!success) {
-							System.out.println("The value must be at least 1!");
-						}
-						
-					} catch (Exception e) {
-
-                        this.consoleIn.nextLine();
-                        System.out.println("Please enter a valid integer!");
-						
-					}
-				}
-
+                int newVal = Console.reqInteger(this.consoleIn, 1, Integer.MAX_VALUE);
 				GameConfig.setMinesCount(newVal);
 			}
 			
 			return true;
-		}
+		},
+
+        "gameOver", str -> {
+
+            if (this.consoleIn == null) {return false;}
+
+            boolean optionA = str.toLowerCase().equals("a");
+            if (optionA) {
+                this.gameHdr.end();
+                this.gameHdr.start();
+            }
+
+            return true;
+        }
 		
 	));
 	
@@ -140,7 +126,7 @@ public class SceneFunctions {
     public boolean runFunction(String sceneTag, String output) {
 
         boolean containsScene = this.functionMap.containsKey(sceneTag);
-        boolean functionOutput = false;
+        boolean functionOutput = true;
 
         if (containsScene) {
             var f = this.functionMap.get(sceneTag);

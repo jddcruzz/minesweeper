@@ -5,7 +5,12 @@ import java.util.Scanner;
 public class Console {
 
     // METHODS
-    public static int[] reqTwoIntegers(Scanner consoleIn, boolean excludeNegatives) {
+
+    public static int[] reqTwoIntegers(Scanner consoleIn) {
+        return Console.reqTwoIntegers(consoleIn, null, null);
+    }
+
+    public static int[] reqTwoIntegers(Scanner consoleIn, Integer min, Integer max) {
 
         int[] coordinate = {0, 0};
         boolean crdObtained = false;
@@ -17,7 +22,7 @@ public class Console {
                 String[] numbers;
                 String reply;
 
-                // This looks for two numbers separated by a comma; there may be spaces before or after the comma
+                // This looks for two numbers separated by a comma, there may be spaces before or after the comma
                 System.out.println("Enter the values separated by a comma, like this: (w, h)");
                 reply = consoleIn.findInLine("-?\\d+\\s*,\\s*-?\\d+");
                 consoleIn.nextLine();
@@ -31,11 +36,20 @@ public class Console {
 
                 crdObtained = true;
 
-                if (excludeNegatives) {
-                    if (coordinate[0] < 0 || coordinate[1] < 0) {
+                // If any number is out of range
+                boolean hasLimits = min != null && max != null;
+                if (hasLimits) {
+
+                    boolean outOfRange =
+                        (coordinate[0] < min || coordinate[1] < min) ||
+                        (coordinate[0] > max || coordinate[1] > max);
+
+                    if (outOfRange) {
                         crdObtained = false;
-                        System.out.println("Please enter positive values!");
+                        String msg = String.format("The values must be between %d and %d", min, max);
+                        System.out.println(msg);
                     }
+
                 }
 
             } catch (NullPointerException e) {
@@ -48,8 +62,41 @@ public class Console {
         return coordinate;
     }
 
-    public static int[] reqTwoIntegers(Scanner consoleIn) {
-        return Console.reqTwoIntegers(consoleIn, false);
+    public static int reqInteger(Scanner consoleIn) {
+        return Console.reqInteger(consoleIn, null, null);
+    }
+
+    public static int reqInteger(Scanner consoleIn, Integer min, Integer max) {
+
+        Integer value = null;
+
+        while (value == null) {
+            try {
+
+                System.out.println("Enter the number's value: ");
+
+                // This clears the Scanner buffer
+                value = consoleIn.nextInt();
+                consoleIn.nextLine();
+
+                boolean hasLimits = min != null && max != null;
+                boolean success =  !hasLimits || (value >= min && value <= max);
+                
+                if (!success) {
+                    value = null;
+                    String msg = String.format("The value must be between %d and %d", min, max);
+                    System.out.println(msg);
+                }
+
+            } catch (Exception e) {
+
+                consoleIn.nextLine();
+                System.out.println("Please enter a valid integer!");
+
+            }
+        }
+
+        return value;
     }
 
 }

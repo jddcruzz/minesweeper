@@ -44,17 +44,30 @@ public class Game {
 
             // output = {sceneReply, nextScene}
             var output = this.sceneMgr.once(currentScene);
-            String[] reply = {
-                currentScene,
-                output[0]
-            };
-
-            if (output[1] != null) {
-                currentScene = output[1];
-            }
 
             // Stops the loop if the function returns false
             this.gameRunning = this.sceneMgr.performFunction(currentScene, output[0]);
+
+            // Game States
+            String gameSt = this.gameHdr.checkGameState();
+            boolean defeat = GameHandler.GAME_STATES.get(0).equals(gameSt);
+            boolean win = GameHandler.GAME_STATES.get(1).equals(gameSt);
+
+            if (win) {
+
+                System.out.println("You win, only the landmines remain on the map!");
+                currentScene = "gameOver";
+            } else if (defeat) {
+
+                System.out.println("You lost, you found a landmine!");
+                currentScene = "gameOver";
+            }
+
+            // This saves the next scene
+            boolean nextScene = (output[1] != null) && (!win && !defeat);
+            if (nextScene) {
+                currentScene = output[1];
+            }
 
         }
 	}

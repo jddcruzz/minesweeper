@@ -36,30 +36,6 @@ public class SceneManager {
     }
 
     // METHODS
-    /*public void run(String startFrom) {
-
-        this.running = true;
-        var currentScene = startFrom;
-
-        while (this.running) {
-
-            // output = {sceneReply, nextScene}
-            var output = this.once(currentScene);
-            String[] reply = {
-                currentScene,
-                output[0]
-            };
-
-            if (output[1] != null) {
-                currentScene = output[1];
-            }
-
-            // Stops the loop if the function returns false
-            this.running = this.functions.runFunction(reply);
-
-        }
-    }*/
-
 	public boolean performFunction(String sceneTag, String sceneOutput) {
 		return this.functions.runFunction(sceneTag, sceneOutput);
 	}

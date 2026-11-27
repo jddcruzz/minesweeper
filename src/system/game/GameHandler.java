@@ -6,19 +6,21 @@ package system.game;
 import util.GameConfig;
 import model.Board;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class GameHandler {
 
     // STATIC
-	private static final String[] GAME_STATES = {
-		"defeat",
-		"null",
+    public static final List<String> GAME_STATES = List.of(
+        "defeat",
         "win"
-	};
+    );
 
     // ATTRIBUTES
     private final Board gameBoard;
-    private String gameState = GameHandler.GAME_STATES[0];
-    private int localMineCount = 0;
+    private String gameState;
+    private int localMineCount;
 
     // CONSTRUCTOR
     public GameHandler(int sx, int sy) {
@@ -30,19 +32,15 @@ public class GameHandler {
     public void start() {
 
         this.setUp();
-        this.gameState = GameHandler.GAME_STATES[1];
 
     }
 
-    public void stop() {
-        this.gameState = GameHandler.GAME_STATES[0];
+    public void end() {
+        // Reset the game state
+        this.gameState = null;
     }
 
 	private void setUp() {
-
-        // The game must not be running in order to configure it
-        boolean gameRunning = GameHandler.GAME_STATES[1].equals(this.gameState);
-        if (gameRunning) {return;}
 
 		int[] boardSize = GameConfig.getBoardSize();
         int minesPlaced = 0;
@@ -81,13 +79,12 @@ public class GameHandler {
     public String checkGameState() {
 
 		// States
-        String defeat = GameHandler.GAME_STATES[0];
-        String running = GameHandler.GAME_STATES[1];
-        String win = GameHandler.GAME_STATES[2];
+        String defeat = GameHandler.GAME_STATES.get(0);
+        String win = GameHandler.GAME_STATES.get(1);
 
         int[] boardSize = this.gameBoard.getBoardSize();
-        int hiddenTraps = 0;
-        String state = running;
+        int hiddenTiles = 0;
+        String state = null;
 
         for (int x = 0; x < boardSize[0]; x++) {
 			
@@ -103,21 +100,22 @@ public class GameHandler {
                     break;
                 }
 
-                // 2. Counts the hidden traps
-                boolean hiddenTrap = tile.trapState() && !tile.isVisible();
-                if (hiddenTrap) {
-                    hiddenTraps++;
+                // 2. Counts the hidden tiles
+                boolean hiddenTile = !tile.isVisible();
+                if (hiddenTile) {
+                    hiddenTiles++;
                 }
             }
 
             // Breaks if a trap is found
-            if (state.equals(defeat)) {
+            if (defeat.equals(state)) {
                 break;
             }
         }
 
+        //System.out.println(hiddenTraps + " " + this.localMineCount);
         // Wins when all cells are uncovered, except for those that contain mines
-        boolean victory = !state.equals(defeat) && (hiddenTraps == this.localMineCount);
+        boolean victory = !defeat.equals(state) && (hiddenTiles == this.localMineCount);
         if (victory) {
             state = win;
         }
@@ -127,13 +125,42 @@ public class GameHandler {
 	
     public void revealTile(int x, int y) {
 
-        var tile = this.gameBoard.getTile(x, y);
-        if (tile == null) {
-            return;
+        // Reveal the first tile
+        List<int[]> nearbyTiles = new ArrayList<>();
+
+        int[] first = {x, y};
+        nearbyTiles.addLast(first);
+
+        while (!nearbyTiles.isEmpty()) {
+
+            int[] crd = nearbyTiles.getLast();
+            var tile = this.gameBoard.getTile(crd[0], crd[1]);
+            if (tile == null) {continue;}
+
+            tile.setVisibility(true);
+
+            if (tile.getNearbyTraps() == 0) {
+
+                for (int x1 = crd[0] -1; x1 <= crd[0] +1; x1++) {
+                    for (int y1 = crd[1] -1; y1 <= crd[1] +1; y1++) {
+
+                        var neighbor = this.gameBoard.getTile(x1, y1);
+                        if (neighbor == null || neighbor.trapState()) {continue;}
+
+                        if (neighbor.getNearbyTraps() == 0) {
+                            int[] crd2 = {x1, y1};
+                            nearbyTiles.addLast(crd2);
+                        }
+
+                        neighbor.setVisibility(true);
+
+                    }
+                }
+            }
+
+            nearbyTiles.removeLast();
         }
 
-        tile.setVisibility(true);
-		
 		System.out.println(this.readGameBoard());
 
     }

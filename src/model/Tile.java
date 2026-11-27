@@ -9,7 +9,7 @@ public class Tile {
     protected boolean flagged = false;
     protected boolean containsTrap = false;
     protected boolean visible = false;
-    protected int trapCount = 0;
+    protected int nearbyTraps = 0;
 
     // CONSTRUCTOR
     public Tile() {
@@ -18,8 +18,8 @@ public class Tile {
     // METHODS
 
     // SET
-    public void setTrapCount(int value) {
-        this.trapCount = value;
+    public void setNearbyTraps(int value) {
+        this.nearbyTraps = value;
     }
 
     public void setFlag(boolean state) {
@@ -35,8 +35,8 @@ public class Tile {
     }
 
     // GET
-    public int getTrapCount() {
-        return this.trapCount;
+    public int getNearbyTraps() {
+        return this.nearbyTraps;
     }
 
     public boolean trapState() {
@@ -56,7 +56,7 @@ public class Tile {
         String tileASCII = Tile.ASCII_TEMPLATE;
 
         // Applies the modifications to the text
-        int trapCount = this.trapCount;
+        int trapCount = this.nearbyTraps;
 
         if (this.visible) {
 
