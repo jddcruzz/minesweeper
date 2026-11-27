@@ -5,9 +5,12 @@ package system.game;
 // Local Imports
 import util.GameConfig;
 import model.Board;
+import model.Tile;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+import java.util.HashSet;
 
 public class GameHandler {
 
@@ -127,6 +130,7 @@ public class GameHandler {
 
         // Reveal the first tile
         List<int[]> nearbyTiles = new ArrayList<>();
+		Set<Tile> visitedTiles = new HashSet<>();
 
         int[] first = {x, y};
         nearbyTiles.addLast(first);
@@ -135,8 +139,13 @@ public class GameHandler {
 
             int[] crd = nearbyTiles.getLast();
             var tile = this.gameBoard.getTile(crd[0], crd[1]);
-            if (tile == null) {continue;}
+			
+            if (tile == null || visitedTiles.contains(tile)) {
+				nearbyTiles.removeLast();
+				continue;
+			}
 
+			visitedTiles.add(tile);
             tile.setVisibility(true);
 
             if (tile.getNearbyTraps() == 0) {
@@ -145,14 +154,10 @@ public class GameHandler {
                     for (int y1 = crd[1] -1; y1 <= crd[1] +1; y1++) {
 
                         var neighbor = this.gameBoard.getTile(x1, y1);
-                        if (neighbor == null || neighbor.trapState()) {continue;}
+                        if (neighbor == null || neighbor.trapState() || visitedTiles.contains(neighbor)) {continue;}
 
-                        if (neighbor.getNearbyTraps() == 0) {
-                            int[] crd2 = {x1, y1};
-                            nearbyTiles.addLast(crd2);
-                        }
-
-                        neighbor.setVisibility(true);
+                        int[] crd2 = {x1, y1};
+                        nearbyTiles.addLast(crd2);
 
                     }
                 }
