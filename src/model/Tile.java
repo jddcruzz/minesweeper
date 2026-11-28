@@ -1,5 +1,7 @@
 package model;
 
+import util.Console;
+
 public class Tile {
 
     // STATIC 
@@ -56,18 +58,22 @@ public class Tile {
         String tileASCII = Tile.ASCII_TEMPLATE;
 
         // Applies the modifications to the text
-        int trapCount = this.nearbyTraps;
+        int nearbyTraps = this.nearbyTraps;
+        String displayText = null;
 
         if (this.visible) {
 
             if (this.containsTrap) {
-                tileASCII = "[*]";
+                displayText = Console.setColor("*", "darkRed");
             } else {
-                tileASCII = String.format("[%d]", trapCount);
+                displayText = Console.setColor(nearbyTraps);
             }
 
+            tileASCII = String.format("[%s]", displayText);
+
         } else if (this.flagged) {
-            tileASCII = "[F]";
+            displayText = Console.setColor("F", "yellow");
+            tileASCII = String.format("[%s]", displayText);
         }
 
         return tileASCII;

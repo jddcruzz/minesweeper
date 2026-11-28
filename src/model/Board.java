@@ -71,25 +71,29 @@ public class Board {
 
         StringBuilder mapASCII = new StringBuilder();
         int tileLength = Tile.ASCII_TEMPLATE.length();
-        int jumps = 0;
 
-        for (List<Tile> list : this.board) {
+        // NEW VERSION THAT DOES NOT DEPEND ON THE LENGTH OF THE TEXT STRING TO SEPARATE THE ROWS
+        for (int x = 0; x < this.boardSize[0]; x++) {
 
-            for (Tile tile : list) {
+            var list = this.board.get(x);
+            if (list == null) {continue;}
 
-                String tileASCII = tile.getASCII();
+            // Add the tiles to the mapASCII
+            for (int y = 0; y < this.boardSize[1]; y++) {
 
-                // Adds the tile to the mapString
-                int tileCount = (mapASCII.length() - jumps) / tileLength;
+                var tile = list.get(y);
+                String tileASCII;
 
-                if (tileCount % this.boardSize[1] == 0) {
-                    mapASCII.append("\n");
-                    jumps += 1;
-                }
+                if (tile == null) {continue;}
 
+                tileASCII = tile.getASCII();
                 mapASCII.append(tileASCII);
 
             }
+
+            // Skip the line
+            mapASCII.append("\n");
+
         }
 
         return mapASCII;

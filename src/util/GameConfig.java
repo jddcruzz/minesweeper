@@ -3,8 +3,8 @@ package util;
 public class GameConfig {
 
 	// ATTRIBUTES
-	private static final int[] boardSize = {10, 10};
-	private static int minesCount = 1;
+	private static final int[] boardSize = {10, 8};
+	private static int minesCount = 10;
 
 	// METHODS 
 	public static int[] getBoardSize() {

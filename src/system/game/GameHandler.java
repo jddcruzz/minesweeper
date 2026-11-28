@@ -154,9 +154,9 @@ public class GameHandler {
                     for (int y1 = crd[1] -1; y1 <= crd[1] +1; y1++) {
 
                         var neighbor = this.gameBoard.getTile(x1, y1);
-                        if (neighbor == null || neighbor.trapState() || visitedTiles.contains(neighbor)) {continue;}
-
                         int[] crd2 = {x1, y1};
+
+                        if (neighbor == null || neighbor.trapState() || visitedTiles.contains(neighbor)) {continue;}
                         nearbyTiles.addLast(crd2);
 
                     }
